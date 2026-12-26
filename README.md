@@ -3,7 +3,6 @@
 Machine learning project that predicts airline passenger satisfaction from flight and service-quality data, with a deployed Streamlit web app.
 
 **Live app:** https://mksrinivas-flight-satisfaction.streamlit.app/
-**App repository:** https://github.com/Murali-krishna-srinivas/airline-satisfaction-app
 
 ## Highlights
 
@@ -15,13 +14,14 @@ Machine learning project that predicts airline passenger satisfaction from fligh
 
 ## Tech Stack
 
-Python · Pandas · NumPy · Scikit-learn · Streamlit
+Python · Pandas · NumPy · Scikit-learn · FastAPI · Streamlit
 
 ## Repository Structure
 
 ```
-├── backend/    # Model training and prediction logic
-└── frontend/   # Streamlit user interface
+├── backend/    # FastAPI prediction service
+├── frontend/   # Streamlit user interface
+└── training/   # Model training (Train.py)
 ```
 
 ## Author
