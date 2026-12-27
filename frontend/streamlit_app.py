@@ -8,7 +8,6 @@ variable, and finally a local-development default.
 
 import os
 
-import pandas as pd
 import requests
 import streamlit as st
 
@@ -253,13 +252,29 @@ with predict_tab:
     with right:
         with st.container(border=True):
             st.markdown("### 📊 Your ratings at a glance")
-            ratings_frame = pd.DataFrame(
-                {
-                    "Service": [RATING_LABELS[key] for key in RATING_LABELS],
-                    "Rating": [st.session_state[key] for key in RATING_LABELS],
-                }
-            ).set_index("Service")
-            st.bar_chart(ratings_frame, height=300)
+            # Lightweight HTML bars instead of a chart component, so the
+            # summary always renders even if chart assets fail to load.
+            bars_html = []
+            for key, label in RATING_LABELS.items():
+                value = st.session_state[key]
+                width = value / 5 * 100
+                colour = "#2e7d32" if value >= 4 else "#f9a825" if value >= 3 else "#c62828"
+                bars_html.append(
+                    f"""
+                    <div style="margin-bottom: 8px;">
+                        <div style="display: flex; justify-content: space-between;
+                                    font-size: 0.85rem;">
+                            <span>{label}</span><strong>{value}/5</strong>
+                        </div>
+                        <div style="background: rgba(128,128,128,0.25);
+                                    border-radius: 999px; height: 10px;">
+                            <div style="background: {colour}; width: {width:.0f}%;
+                                        height: 10px; border-radius: 999px;"></div>
+                        </div>
+                    </div>
+                    """
+                )
+            st.markdown("".join(bars_html), unsafe_allow_html=True)
 
             best_key = max(RATING_LABELS, key=lambda k: st.session_state[k])
             worst_key = min(RATING_LABELS, key=lambda k: st.session_state[k])
@@ -352,15 +367,15 @@ with about_tab:
     )
 
     st.markdown("### Test-set performance")
-    st.dataframe(
-        pd.DataFrame(
-            {
-                "Metric": ["Accuracy", "Precision", "Recall", "F1 score"],
-                "Score": [0.964, 0.974, 0.942, 0.958],
-            }
-        ),
-        hide_index=True,
-        use_container_width=True,
+    st.markdown(
+        """
+        | Metric | Score |
+        |---|---|
+        | Accuracy | 0.964 |
+        | Precision | 0.974 |
+        | Recall | 0.942 |
+        | F1 score | 0.958 |
+        """
     )
 
     st.markdown("### What the model uses")
