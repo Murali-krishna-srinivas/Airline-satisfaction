@@ -8,6 +8,10 @@ An end-to-end machine learning project that predicts whether an airline passenge
 
 ![SkyHappy Streamlit app](docs/skyhappy-app.png)
 
+<p align="center">
+  <img src="docs/skyhappy-result.png" alt="SkyHappy prediction result — Satisfied with 99.9% satisfaction probability" width="520">
+</p>
+
 ## Key results
 
 Trained and evaluated on **~128K passenger records** (separate train/test files).
