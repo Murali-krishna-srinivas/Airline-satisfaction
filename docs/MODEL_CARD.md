@@ -1,4 +1,4 @@
-# Model Card — Airline Passenger Satisfaction
+# Model Card — SkyHappy (Airline Passenger Satisfaction)
 
 ## Model details
 

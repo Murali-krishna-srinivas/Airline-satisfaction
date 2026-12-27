@@ -1,4 +1,4 @@
-# Airline Passenger Satisfaction Prediction
+# SkyHappy — Airline Passenger Satisfaction Prediction
 
 An end-to-end machine learning project that predicts whether an airline passenger is **satisfied** or **neutral/dissatisfied** from passenger details, flight information, service-quality ratings, and delays — served through a FastAPI backend with a Streamlit frontend.
 
