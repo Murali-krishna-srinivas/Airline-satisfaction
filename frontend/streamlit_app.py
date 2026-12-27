@@ -88,14 +88,17 @@ PRESETS = {
         "inflight_wifi_service": 4,
         "gate_location": 4,
     },
+    # Borderline profile (verified live at 45.8%): decent ratings and a
+    # loyal business traveller, offset by Eco Plus class and small delays.
+    # An all-3s Eco/Personal/disloyal profile scores 0.0%, which reads
+    # as a bug rather than an "average" trip.
     "😐 Average economy trip": {
         **DEFAULTS,
-        "customer_type": "disloyal Customer",
-        "type_of_travel": "Personal Travel",
-        "travel_class": "Eco",
+        "travel_class": "Eco Plus",
         "flight_distance": 1200,
         "departure_delay": 25,
         "arrival_delay": 20,
+        **{key: 4 for key in RATING_LABELS},
     },
     "😖 Delayed & disappointed": {
         **DEFAULTS,
