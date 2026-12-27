@@ -21,7 +21,7 @@ BASE_DIR = Path(__file__).resolve().parent
 MODEL_PATH = BASE_DIR / "gradient_boosting_pipeline.pkl"
 
 app = FastAPI(
-    title="Airline Passenger Satisfaction API",
+    title="SkyHappy — Airline Passenger Satisfaction API",
     description="Predicts passenger satisfaction from flight and service ratings.",
     version="1.0.0",
 )

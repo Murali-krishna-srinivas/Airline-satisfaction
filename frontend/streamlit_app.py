@@ -1,4 +1,4 @@
-"""Airline Passenger Satisfaction — Streamlit frontend.
+"""SkyHappy — Airline Passenger Satisfaction Predictor (Streamlit frontend).
 
 Collects passenger, flight and service-rating inputs, sends them to the
 FastAPI prediction service, and presents the result with its probability.
@@ -12,7 +12,7 @@ import requests
 import streamlit as st
 
 st.set_page_config(
-    page_title="Airline Passenger Satisfaction",
+    page_title="SkyHappy | Airline Passenger Satisfaction",
     page_icon="✈️",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -118,7 +118,7 @@ st.session_state.setdefault("prediction_payload", None)
 
 # ---------------------------------------------------------------- sidebar
 with st.sidebar:
-    st.markdown("## ✈️ Satisfaction Predictor")
+    st.markdown("## ✈️ SkyHappy")
     st.caption(
         "Gradient Boosting model trained on ~128K passenger records, "
         "served through FastAPI."
@@ -154,7 +154,7 @@ st.markdown(
         color: white;
     ">
         <div style="font-size: 2rem; font-weight: 700; line-height: 1.2;">
-            ✈️ Airline Passenger Satisfaction
+            ✈️ SkyHappy — Airline Passenger Satisfaction
         </div>
         <div style="font-size: 1.05rem; opacity: 0.92; margin-top: 6px;">
             Enter passenger and flight details to predict satisfaction —
@@ -379,6 +379,6 @@ with about_tab:
 
 st.divider()
 st.caption(
-    "Airline Passenger Satisfaction Prediction · FastAPI + Streamlit + "
+    "SkyHappy · Airline Passenger Satisfaction Prediction · FastAPI + Streamlit + "
     "scikit-learn · Built by Velisetti Murali Krishna Srinivas"
 )
