@@ -6,7 +6,7 @@ An end-to-end machine learning project that predicts whether an airline passenge
 
 > Note: the free Streamlit deployment sleeps after inactivity. If you see a sleeping page, click **"Yes, get this app back up!"** and give it a minute to wake.
 
-![SkyHappy Streamlit app](docs/app-screenshot.png)
+![SkyHappy Streamlit app](docs/app-screenshot.png?v=2)
 
 ## Key results
 
