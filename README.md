@@ -151,7 +151,7 @@ pip install -r requirements.txt
 python Train.py
 ```
 
-This compares and tunes the four models and saves `gradient_boosting_pipeline.pkl`; move the saved file into `backend/` to serve the new model. Keep the backend `scikit-learn` version aligned with the version used for training, since pickle files are version-sensitive.
+This compares and tunes the four models, prints test metrics for each one, and saves `gradient_boosting_pipeline.pkl` into `backend/`, ready to serve. Keep the backend `scikit-learn` version aligned with the version used for training, since pickle files are version-sensitive.
 
 ## Limitations and next improvements
 
