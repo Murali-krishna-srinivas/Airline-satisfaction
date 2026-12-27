@@ -6,6 +6,8 @@ An end-to-end machine learning project that predicts whether an airline passenge
 
 > Note: the free Streamlit deployment sleeps after inactivity. If you see a sleeping page, click **"Yes, get this app back up!"** and give it a minute to wake.
 
+![SkyHappy Streamlit app](docs/app-screenshot.png)
+
 ## Key results
 
 Trained and evaluated on **~128K passenger records** (separate train/test files).
