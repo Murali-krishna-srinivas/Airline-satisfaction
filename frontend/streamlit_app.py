@@ -137,12 +137,6 @@ with st.sidebar:
         st.rerun()
 
     st.divider()
-    st.markdown("### Model performance")
-    st.metric("Test accuracy", "96.4%")
-    st.metric("F1 score", "0.958")
-    st.metric("Recall", "94.2%")
-
-    st.divider()
     if st.button("Check API status", use_container_width=True):
         try:
             response = requests.get(f"{API_URL}/", timeout=15)
