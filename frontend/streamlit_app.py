@@ -137,17 +137,6 @@ with st.sidebar:
         st.rerun()
 
     st.divider()
-    if st.button("Check API status", use_container_width=True):
-        try:
-            response = requests.get(f"{API_URL}/", timeout=15)
-            if response.status_code == 200:
-                st.success("Prediction API is online ✅")
-            else:
-                st.warning(f"API responded with status {response.status_code}")
-        except requests.exceptions.RequestException:
-            st.error("Prediction API is not reachable right now.")
-
-    st.divider()
     st.caption(
         "Built by **Velisetti Murali Krishna Srinivas**  \n"
         "[GitHub](https://github.com/Murali-krishna-srinivas) · "
@@ -316,8 +305,8 @@ with predict_tab:
                 )
             except requests.exceptions.ConnectionError:
                 st.error(
-                    "Could not reach the FastAPI prediction service. "
-                    "Check the API status in the sidebar."
+                    "Could not reach the prediction service. "
+                    "Please try again in a minute."
                 )
 
         result = st.session_state.get("prediction_result")
